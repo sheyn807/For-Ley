@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Greeting</title>
+
+    <style>
+        /* Base styles ng buong page */
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            /* Ang background color ng body ay magiging purple pag tama ang PIN */
+            background: #b027c6; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: "Poppins", sans-serif;
+            color: white;
+            text-align: center;
+            /* Inalis ang opacity dito para hindi maging purple box lang */
+        }
+
+        /* Kapag tama ang PIN, ito ang magpapa-fade in sa body */
+        body.fade-in {
+            opacity: 1; 
+        }
+
+        h1 {
+            font-size: 50px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* Style para sa Next link */
+        .next-link {
+            color: #ffffff;
+            font-size: 20px;
+            text-decoration: underline;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .next-link:hover {
+            opacity: 0.7;
+        }
+        
+        /* === PIN OVERLAY STYLES (DAPAT AY LALABAS ITO SA SIMULA) === */
+        #pin-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: grey; /* Black background para sa PIN screen */
+            color: white;
+            display: flex; /* Ito ang nagpapagana ng centering */
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 1s ease;
+        }
+
+        #pin-input {
+            padding: 10px;
+            font-size: 20px;
+            width: 150px;
+            text-align: center;
+            border: none;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            color: #333; /* Para makita ang tina-type */
+        }
+
+        #pin-message {
+            margin-top: 10px;
+            color: red;
+        }
+
+        /* WEBSITE CONTENT - Ito ang magiging flex container pag lumabas na */
+        #website-content {
+            display: none; /* Naka-hide sa simula */
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            width: 100%; /* Para i-fill ang space */
+            height: 100%; /* Para i-fill ang space */
+            /* I-set ang color at background dito, hindi sa body */
+            background: #b027c6;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="pin-overlay">
+        <h2>Enter PIN 🔒</h2>
+        <input type="password" id="pin-input" maxlength="4" placeholder="••••">
+        <button onclick="checkPIN()">Enter</button>
+        <p id="pin-message"></p>
+    </div>
+
+    <div id="website-content">
+    
+
+        <div>
+            <h1>Happy Birthday, Ailenslie! ✨</h1>
+            <a href="pictures.html" class="next-link">Start →</a>
+        </div>
+    </div>
+
+    <script>
+        const CORRECT_PIN = "1118"; // 🔑 PALITAN MO ITO NG IYONG SECRET CODE
+
+        function checkPIN() {
+            const userInput = document.getElementById('pin-input').value;
+            const overlay = document.getElementById('pin-overlay');
+            const content = document.getElementById('website-content');
+            const message = document.getElementById('pin-message');
+
+            if (userInput === CORRECT_PIN) {
+                // Tamang PIN!
+                
+                // 1. I-fade out ang PIN box
+                overlay.style.opacity = 0;
+                
+                // 2. I-reveal ang website content
+                content.style.display = 'flex'; // Ipakita ang content
+                document.body.style.background = '#b027c6'; // Tiyakin ang tamang background
+
+                // 3. Maghintay (1 segundo) bago tuluyang alisin ang overlay at i-fade in ang body
+                setTimeout(() => {
+                    overlay.style.display = 'none';
+                    // Tiyakin na ang body ay may tamang background
+                    document.body.style.background = '#b027c6'; 
+                }, 1000); 
+
+            } else {
+                // Maling PIN!
+                message.textContent = "Incorrect PIN. Try again.";
+            }
+        }
+    </script>
+
+</body>
+</html>
